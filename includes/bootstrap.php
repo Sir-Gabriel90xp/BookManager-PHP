@@ -1,5 +1,14 @@
 <?php
 declare(strict_types=1);
+if (getenv('VERCEL')) {
+    ini_set('display_errors', '0');
+    ini_set('log_errors', '1');
+    error_reporting(E_ALL);
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: DENY');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Cache-Control: no-store');
+}
 require_once __DIR__.'/../config/database.php';
 require_once __DIR__.'/../models/Tienda.php';
 require_once __DIR__.'/../models/Titulo.php';

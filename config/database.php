@@ -16,8 +16,10 @@ final class Database {
             $ca = getenv('DB_SSL_CA') ?: '/etc/ssl/certs/ca-certificates.crt';
             if (!is_readable($ca)) { $ca = '/etc/pki/tls/certs/ca-bundle.crt'; }
             if (!is_readable($ca)) throw new RuntimeException('CA trust store missing');
-            $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
-            $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+            $sslCa = defined('Pdo\\Mysql::ATTR_SSL_CA') ? constant('Pdo\\Mysql::ATTR_SSL_CA') : constant('PDO::MYSQL_ATTR_SSL_CA');
+            $options[$sslCa] = $ca;
+            $sslVerify = defined('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') ? constant('Pdo\\Mysql::ATTR_SSL_VERIFY_SERVER_CERT') : constant('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT');
+            $options[$sslVerify] = true;
         }
         return $this->connection = new PDO("mysql:host=$host;port=$port;dbname=$name;charset=utf8mb4",$user,$pass,$options);
     }

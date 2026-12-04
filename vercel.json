@@ -1,0 +1,23 @@
+{
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.9.0",
+      "includeFiles": "{config,models,includes,views,index.php}/**"
+    }
+  },
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/index.php"
+    },
+    {
+      "source": "/index.php",
+      "destination": "/api/index.php"
+    },
+    {
+      "source": "/views/:module/:action",
+      "destination": "/api/index.php"
+    }
+  ]
+}

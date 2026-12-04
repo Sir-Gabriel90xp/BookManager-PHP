@@ -1,0 +1,1 @@
+document.querySelector('#search')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#records tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));});
